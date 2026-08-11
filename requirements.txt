@@ -1,0 +1,20 @@
+# UNFLIP Book Downloader - dependencias Python
+#
+# Instale com:   pip install -r requirements.txt
+# Ou rode o install.bat, que cria a venv e faz isso sozinho.
+#
+# Versoes minimas, nao fixas: assim o pip pode trazer correcoes de seguranca.
+# Entre parenteses, a versao com que o projeto foi testado.
+
+requests>=2.31          # baixa config.js, deString.js e as imagens (testado: 2.32.3)
+Pillow>=10.0            # abre/converte as paginas WebP (testado: 12.2.0)
+img2pdf>=0.5            # monta o PDF sem recomprimir (testado: 0.6.3)
+
+# Nao listados aqui, mas necessarios:
+#
+#   Python 3.10 ou superior  - o codigo usa anotacoes do tipo "str | None"
+#   tkinter                  - vem junto com o Python oficial do python.org;
+#                              falta em algumas instalacoes da Microsoft Store
+#   Node.js 16 ou superior   - o decodificador do FlipHTML5 e' WebAssembly e
+#                              roda em Node. Sem ele o Passo 1 falha.
+#                              https://nodejs.org

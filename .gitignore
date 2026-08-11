@@ -1,0 +1,54 @@
+# --- Ambiente e saidas locais -------------------------------------------
+# A venv e' recriada pelo install.bat em cada maquina: nunca versionar.
+venv/
+.venv/
+
+# O start.bat e' GERADO pelo install.bat (com o caminho da maquina dentro).
+start.bat
+
+# Resultados do programa. Por padrao nada do que voce baixar entra no
+# repositorio: sao arquivos grandes, e o GitHub recusa qualquer um acima de
+# 100 MB. O "/*" ignora item por item, o que permite abrir excecao abaixo
+# (ignorar a pasta inteira com "downloads/" impediria qualquer negacao).
+downloads/*
+
+# Excecao proposital: a amostra usada como exemplo no README -- as 7 paginas
+# baixadas e os quatro PDFs, um por nivel de compressao.
+!downloads/9-free-content-marketing-*
+
+# Manifesto solto na raiz (o de dentro da pasta da amostra deve ser versionado,
+# por isso a barra inicial, que prende a regra a' raiz do repositorio)
+/livro.json
+
+*.rar
+*.zip
+
+# --- Configuracao local do Claude Code -----------------------------------
+# Atencao: o ponto no inicio do nome NAO faz o Git ignorar nada -- isso e'
+# convencao do Unix para arquivos ocultos, nao regra do Git (tanto que o
+# proprio .gitignore e' versionado). A regra abaixo e' o que de fato exclui.
+#
+# Nesta maquina esse arquivo ja' e' ignorado por ~/.config/git/ignore, mas
+# aquele arquivo e' pessoal e nao viaja com o repositorio. Repetir a regra aqui
+# garante o mesmo comportamento para quem clonar.
+#
+# settings.local.json guarda a lista de permissoes E caminhos absolutos da
+# maquina de quem editou, que nao servem para mais ninguem.
+.claude/settings.local.json
+
+# Se um dia existir um .claude/settings.json com config compartilhada do
+# projeto, ele PODE ser versionado -- por isso a regra acima e' especifica em
+# vez de ignorar a pasta .claude/ inteira.
+
+# --- Python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Sistema operacional e editores --------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
